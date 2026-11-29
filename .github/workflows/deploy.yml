@@ -44,11 +44,12 @@ jobs:
         if: env.SITE_PAUSED == 'true'
         run: |
           mkdir -p out
-          cat > out/index.html <<'HTML'
+          # Publish no root index.html: GitHub Pages then serves a real 404
+          # for the site root instead of a blank 200 page.
+          cat > out/404.html <<'HTML'
           <!doctype html>
           <html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title></title></head><body></body></html>
           HTML
-          cp out/index.html out/404.html
           # Pad the empty error page for hosting/browser error-page handling.
           printf '<!--%0600d-->\n' 0 >> out/404.html
 
